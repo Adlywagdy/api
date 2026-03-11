@@ -10,7 +10,7 @@ class ProductItem extends StatefulWidget {
 }
 
 class _ProductItemState extends State<ProductItem> {
-  Color iconcolor = Colors.grey;
+  Color _iconcolor = Colors.grey;
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -24,30 +24,33 @@ class _ProductItemState extends State<ProductItem> {
             widget.theproduct.name,
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              Text("\$${widget.theproduct.price.toString()}"),
+          SizedBox(height: 5),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
+              children: [
+                Text("\$${widget.theproduct.price.toString()}"),
+                Spacer(),
+                Column(
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        setState(() {
+                          if (_iconcolor == Colors.red) {
+                            _iconcolor = Colors.grey;
+                          } else {
+                            _iconcolor = Colors.red;
+                          }
+                        });
+                      },
+                      child: Icon(Icons.favorite, color: _iconcolor),
+                    ),
 
-              Column(
-                spacing: -12,
-                children: [
-                  IconButton(
-                    onPressed: () {
-                      setState(() {
-                        if (iconcolor == Colors.red) {
-                          iconcolor = Colors.grey;
-                        } else {
-                          iconcolor = Colors.red;
-                        }
-                      });
-                    },
-                    icon: Icon(Icons.favorite, color: iconcolor),
-                  ),
-                  Text(widget.theproduct.rating.toString()),
-                ],
-              ),
-            ],
+                    Text(widget.theproduct.rating.toString()),
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       ),

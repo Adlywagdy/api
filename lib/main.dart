@@ -48,7 +48,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: FutureBuilder<List<ProductModel>>(
         future: list,
-
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             return GridView.builder(
@@ -56,7 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 10,
-                childAspectRatio: 3 / 5,
+                childAspectRatio: 1 / 1.5,
                 mainAxisSpacing: 30,
               ),
               itemCount: snapshot.data!.length,
